@@ -142,3 +142,6 @@ X-ray similarity uses a general-purpose CLIP model; silver labels need human ver
 Open-i chest X-ray collection (U.S. National Library of Medicine) via Hugging Face `ykumards/open-i`,
 CC BY-NC-ND 4.0. Data, derived indexes and images are not distributed with this repository; see `NOTICE.md`.
 Built with help from an AI assistant (Claude).
+
+Used Claude for UI scaffolding, test generation, and documentation
+
