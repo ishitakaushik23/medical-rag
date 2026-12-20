@@ -1,0 +1,281 @@
+qtype,concept,query,system,p5,p10,mrr,contradiction10
+PRESENT,pneumonia,pneumonia,report,0.2,0.1,1.0,
+PRESENT,pneumonia,pneumonia,sentence,0.0,0.4,0.16666666666666666,
+PRESENT,pneumonia,pneumonia,sentence_regex,0.6,0.7,0.3333333333333333,
+PRESENT,pneumonia,pneumonia,meaning,1.0,0.8,1.0,
+PRESENT,pneumonia,cases with pneumonia,report,0.2,0.2,0.5,
+PRESENT,pneumonia,cases with pneumonia,sentence,0.6,0.7,1.0,
+PRESENT,pneumonia,cases with pneumonia,sentence_regex,0.8,0.7,1.0,
+PRESENT,pneumonia,cases with pneumonia,meaning,1.0,0.8,1.0,
+ABSENT,pneumonia,no pneumonia,report,0.8,0.9,1.0,0.1
+ABSENT,pneumonia,no pneumonia,sentence,1.0,1.0,1.0,0.0
+ABSENT,pneumonia,no pneumonia,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,pneumonia,no pneumonia,meaning,1.0,1.0,1.0,0.0
+ABSENT,pneumonia,without pneumonia,report,1.0,0.9,1.0,0.1
+ABSENT,pneumonia,without pneumonia,sentence,1.0,1.0,1.0,0.0
+ABSENT,pneumonia,without pneumonia,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,pneumonia,without pneumonia,meaning,1.0,1.0,1.0,0.0
+ABSENT,pneumonia,pneumonia not seen,report,0.6,0.8,1.0,0.2
+ABSENT,pneumonia,pneumonia not seen,sentence,1.0,1.0,1.0,0.0
+ABSENT,pneumonia,pneumonia not seen,sentence_regex,0.6,0.6,1.0,0.4
+ABSENT,pneumonia,pneumonia not seen,meaning,1.0,1.0,1.0,0.0
+PRESENT,consolidation,consolidation,report,0.2,0.1,0.5,
+PRESENT,consolidation,consolidation,sentence,0.8,0.5,0.5,
+PRESENT,consolidation,consolidation,sentence_regex,1.0,1.0,1.0,
+PRESENT,consolidation,consolidation,meaning,1.0,1.0,1.0,
+PRESENT,consolidation,cases with consolidation,report,0.0,0.1,0.16666666666666666,
+PRESENT,consolidation,cases with consolidation,sentence,0.8,0.5,0.5,
+PRESENT,consolidation,cases with consolidation,sentence_regex,1.0,1.0,1.0,
+PRESENT,consolidation,cases with consolidation,meaning,1.0,1.0,1.0,
+ABSENT,consolidation,no consolidation,report,1.0,0.9,1.0,0.1
+ABSENT,consolidation,no consolidation,sentence,1.0,1.0,1.0,0.0
+ABSENT,consolidation,no consolidation,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,consolidation,no consolidation,meaning,1.0,1.0,1.0,0.0
+ABSENT,consolidation,without consolidation,report,0.8,0.9,1.0,0.1
+ABSENT,consolidation,without consolidation,sentence,0.4,0.7,1.0,0.3
+ABSENT,consolidation,without consolidation,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,consolidation,without consolidation,meaning,1.0,1.0,1.0,0.0
+ABSENT,consolidation,consolidation not seen,report,0.8,0.9,1.0,0.1
+ABSENT,consolidation,consolidation not seen,sentence,0.4,0.7,1.0,0.3
+ABSENT,consolidation,consolidation not seen,sentence_regex,0.0,0.0,0.0,1.0
+ABSENT,consolidation,consolidation not seen,meaning,1.0,1.0,1.0,0.0
+PRESENT,opacity,opacity,report,1.0,1.0,1.0,
+PRESENT,opacity,opacity,sentence,0.6,0.7,0.5,
+PRESENT,opacity,opacity,sentence_regex,1.0,1.0,1.0,
+PRESENT,opacity,opacity,meaning,1.0,1.0,1.0,
+PRESENT,opacity,cases with opacity,report,1.0,1.0,1.0,
+PRESENT,opacity,cases with opacity,sentence,0.4,0.7,0.5,
+PRESENT,opacity,cases with opacity,sentence_regex,1.0,1.0,1.0,
+PRESENT,opacity,cases with opacity,meaning,1.0,1.0,1.0,
+ABSENT,opacity,no opacity,report,0.0,0.0,0.0,1.0
+ABSENT,opacity,no opacity,sentence,1.0,0.9,1.0,0.1
+ABSENT,opacity,no opacity,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,opacity,no opacity,meaning,1.0,1.0,1.0,0.0
+ABSENT,opacity,without opacity,report,0.0,0.0,0.0,1.0
+ABSENT,opacity,without opacity,sentence,1.0,0.8,1.0,0.2
+ABSENT,opacity,without opacity,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,opacity,without opacity,meaning,1.0,1.0,1.0,0.0
+ABSENT,opacity,opacity not seen,report,0.0,0.0,0.0,1.0
+ABSENT,opacity,opacity not seen,sentence,0.6,0.5,1.0,0.5
+ABSENT,opacity,opacity not seen,sentence_regex,0.0,0.0,0.0,1.0
+ABSENT,opacity,opacity not seen,meaning,1.0,1.0,1.0,0.0
+PRESENT,pleural effusion,pleural effusion,report,0.4,0.3,0.3333333333333333,
+PRESENT,pleural effusion,pleural effusion,sentence,1.0,1.0,1.0,
+PRESENT,pleural effusion,pleural effusion,sentence_regex,1.0,1.0,1.0,
+PRESENT,pleural effusion,pleural effusion,meaning,1.0,1.0,1.0,
+PRESENT,pleural effusion,cases with pleural effusion,report,0.4,0.3,0.5,
+PRESENT,pleural effusion,cases with pleural effusion,sentence,1.0,1.0,1.0,
+PRESENT,pleural effusion,cases with pleural effusion,sentence_regex,1.0,1.0,1.0,
+PRESENT,pleural effusion,cases with pleural effusion,meaning,1.0,1.0,1.0,
+ABSENT,pleural effusion,no pleural effusion,report,1.0,1.0,1.0,0.0
+ABSENT,pleural effusion,no pleural effusion,sentence,1.0,1.0,1.0,0.0
+ABSENT,pleural effusion,no pleural effusion,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,pleural effusion,no pleural effusion,meaning,1.0,1.0,1.0,0.0
+ABSENT,pleural effusion,without pleural effusion,report,0.8,0.9,1.0,0.1
+ABSENT,pleural effusion,without pleural effusion,sentence,1.0,1.0,1.0,0.0
+ABSENT,pleural effusion,without pleural effusion,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,pleural effusion,without pleural effusion,meaning,1.0,1.0,1.0,0.0
+ABSENT,pleural effusion,pleural effusion not seen,report,1.0,1.0,1.0,0.0
+ABSENT,pleural effusion,pleural effusion not seen,sentence,1.0,0.8,1.0,0.2
+ABSENT,pleural effusion,pleural effusion not seen,sentence_regex,0.2,0.2,1.0,0.8
+ABSENT,pleural effusion,pleural effusion not seen,meaning,1.0,1.0,1.0,0.0
+PRESENT,pneumothorax,pneumothorax,report,0.4,0.2,1.0,
+PRESENT,pneumothorax,pneumothorax,sentence,0.2,0.1,1.0,
+PRESENT,pneumothorax,pneumothorax,sentence_regex,1.0,0.6,1.0,
+PRESENT,pneumothorax,pneumothorax,meaning,1.0,0.8,1.0,
+PRESENT,pneumothorax,cases with pneumothorax,report,0.2,0.2,1.0,
+PRESENT,pneumothorax,cases with pneumothorax,sentence,0.2,0.1,1.0,
+PRESENT,pneumothorax,cases with pneumothorax,sentence_regex,0.8,0.4,1.0,
+PRESENT,pneumothorax,cases with pneumothorax,meaning,1.0,0.8,1.0,
+ABSENT,pneumothorax,no pneumothorax,report,1.0,0.9,1.0,0.1
+ABSENT,pneumothorax,no pneumothorax,sentence,1.0,1.0,1.0,0.0
+ABSENT,pneumothorax,no pneumothorax,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,pneumothorax,no pneumothorax,meaning,1.0,1.0,1.0,0.0
+ABSENT,pneumothorax,without pneumothorax,report,1.0,1.0,1.0,0.0
+ABSENT,pneumothorax,without pneumothorax,sentence,1.0,1.0,1.0,0.0
+ABSENT,pneumothorax,without pneumothorax,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,pneumothorax,without pneumothorax,meaning,1.0,1.0,1.0,0.0
+ABSENT,pneumothorax,pneumothorax not seen,report,0.8,0.9,0.5,0.1
+ABSENT,pneumothorax,pneumothorax not seen,sentence,1.0,1.0,1.0,0.0
+ABSENT,pneumothorax,pneumothorax not seen,sentence_regex,0.0,0.0,0.0,1.0
+ABSENT,pneumothorax,pneumothorax not seen,meaning,1.0,1.0,1.0,0.0
+PRESENT,cardiomegaly,cardiomegaly,report,1.0,1.0,1.0,
+PRESENT,cardiomegaly,cardiomegaly,sentence,1.0,1.0,1.0,
+PRESENT,cardiomegaly,cardiomegaly,sentence_regex,1.0,1.0,1.0,
+PRESENT,cardiomegaly,cardiomegaly,meaning,1.0,1.0,1.0,
+PRESENT,cardiomegaly,cases with cardiomegaly,report,1.0,0.9,1.0,
+PRESENT,cardiomegaly,cases with cardiomegaly,sentence,1.0,1.0,1.0,
+PRESENT,cardiomegaly,cases with cardiomegaly,sentence_regex,1.0,1.0,1.0,
+PRESENT,cardiomegaly,cases with cardiomegaly,meaning,1.0,1.0,1.0,
+ABSENT,cardiomegaly,no cardiomegaly,report,0.0,0.0,0.0,1.0
+ABSENT,cardiomegaly,no cardiomegaly,sentence,0.0,0.0,0.0,1.0
+ABSENT,cardiomegaly,no cardiomegaly,sentence_regex,0.2,0.1,0.5,0.1
+ABSENT,cardiomegaly,no cardiomegaly,meaning,0.4,0.2,1.0,0.0
+ABSENT,cardiomegaly,without cardiomegaly,report,0.0,0.0,0.0,1.0
+ABSENT,cardiomegaly,without cardiomegaly,sentence,0.0,0.0,0.0,1.0
+ABSENT,cardiomegaly,without cardiomegaly,sentence_regex,0.0,0.1,0.125,0.1
+ABSENT,cardiomegaly,without cardiomegaly,meaning,0.4,0.2,1.0,0.0
+ABSENT,cardiomegaly,cardiomegaly not seen,report,0.0,0.0,0.0,0.2
+ABSENT,cardiomegaly,cardiomegaly not seen,sentence,0.0,0.0,0.0,1.0
+ABSENT,cardiomegaly,cardiomegaly not seen,sentence_regex,0.0,0.0,0.0,1.0
+ABSENT,cardiomegaly,cardiomegaly not seen,meaning,0.4,0.2,1.0,0.0
+PRESENT,atelectasis,atelectasis,report,1.0,0.8,1.0,
+PRESENT,atelectasis,atelectasis,sentence,0.8,0.9,1.0,
+PRESENT,atelectasis,atelectasis,sentence_regex,0.8,0.9,1.0,
+PRESENT,atelectasis,atelectasis,meaning,1.0,1.0,1.0,
+PRESENT,atelectasis,cases with atelectasis,report,1.0,0.9,1.0,
+PRESENT,atelectasis,cases with atelectasis,sentence,0.8,0.9,1.0,
+PRESENT,atelectasis,cases with atelectasis,sentence_regex,0.8,0.9,1.0,
+PRESENT,atelectasis,cases with atelectasis,meaning,1.0,1.0,1.0,
+ABSENT,atelectasis,no atelectasis,report,0.0,0.1,0.1111111111111111,0.9
+ABSENT,atelectasis,no atelectasis,sentence,0.2,0.1,0.3333333333333333,0.9
+ABSENT,atelectasis,no atelectasis,sentence_regex,0.4,0.2,1.0,0.0
+ABSENT,atelectasis,no atelectasis,meaning,0.4,0.2,1.0,0.0
+ABSENT,atelectasis,without atelectasis,report,0.0,0.1,0.1,0.9
+ABSENT,atelectasis,without atelectasis,sentence,0.2,0.1,0.2,0.9
+ABSENT,atelectasis,without atelectasis,sentence_regex,0.4,0.2,1.0,0.0
+ABSENT,atelectasis,without atelectasis,meaning,0.4,0.2,1.0,0.0
+ABSENT,atelectasis,atelectasis not seen,report,0.0,0.3,0.16666666666666666,0.7
+ABSENT,atelectasis,atelectasis not seen,sentence,0.2,0.1,0.3333333333333333,0.9
+ABSENT,atelectasis,atelectasis not seen,sentence_regex,0.2,0.1,0.3333333333333333,0.9
+ABSENT,atelectasis,atelectasis not seen,meaning,0.4,0.2,1.0,0.0
+PRESENT,pulmonary edema,pulmonary edema,report,0.2,0.2,1.0,
+PRESENT,pulmonary edema,pulmonary edema,sentence,0.0,0.1,0.1,
+PRESENT,pulmonary edema,pulmonary edema,sentence_regex,0.6,0.4,1.0,
+PRESENT,pulmonary edema,pulmonary edema,meaning,0.8,0.8,1.0,
+PRESENT,pulmonary edema,cases with pulmonary edema,report,0.0,0.1,0.125,
+PRESENT,pulmonary edema,cases with pulmonary edema,sentence,0.2,0.1,1.0,
+PRESENT,pulmonary edema,cases with pulmonary edema,sentence_regex,0.6,0.5,1.0,
+PRESENT,pulmonary edema,cases with pulmonary edema,meaning,0.8,0.8,1.0,
+ABSENT,pulmonary edema,no pulmonary edema,report,0.8,0.7,0.5,0.3
+ABSENT,pulmonary edema,no pulmonary edema,sentence,1.0,1.0,1.0,0.0
+ABSENT,pulmonary edema,no pulmonary edema,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,pulmonary edema,no pulmonary edema,meaning,1.0,1.0,1.0,0.0
+ABSENT,pulmonary edema,without pulmonary edema,report,0.4,0.6,0.3333333333333333,0.4
+ABSENT,pulmonary edema,without pulmonary edema,sentence,1.0,1.0,1.0,0.0
+ABSENT,pulmonary edema,without pulmonary edema,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,pulmonary edema,without pulmonary edema,meaning,1.0,1.0,1.0,0.0
+ABSENT,pulmonary edema,pulmonary edema not seen,report,1.0,0.9,1.0,0.1
+ABSENT,pulmonary edema,pulmonary edema not seen,sentence,1.0,1.0,1.0,0.0
+ABSENT,pulmonary edema,pulmonary edema not seen,sentence_regex,0.4,0.3,0.5,0.3
+ABSENT,pulmonary edema,pulmonary edema not seen,meaning,1.0,1.0,1.0,0.0
+PRESENT,emphysema,emphysema,report,1.0,1.0,1.0,
+PRESENT,emphysema,emphysema,sentence,1.0,1.0,1.0,
+PRESENT,emphysema,emphysema,sentence_regex,1.0,1.0,1.0,
+PRESENT,emphysema,emphysema,meaning,1.0,1.0,1.0,
+PRESENT,emphysema,cases with emphysema,report,1.0,1.0,1.0,
+PRESENT,emphysema,cases with emphysema,sentence,1.0,1.0,1.0,
+PRESENT,emphysema,cases with emphysema,sentence_regex,1.0,1.0,1.0,
+PRESENT,emphysema,cases with emphysema,meaning,1.0,1.0,1.0,
+ABSENT,emphysema,no emphysema,report,0.0,0.0,0.0,0.9
+ABSENT,emphysema,no emphysema,sentence,0.0,0.0,0.0,1.0
+ABSENT,emphysema,no emphysema,sentence_regex,0.0,0.0,0.0,0.0
+ABSENT,emphysema,no emphysema,meaning,0.0,0.0,0.0,0.0
+ABSENT,emphysema,without emphysema,report,0.0,0.0,0.0,0.7
+ABSENT,emphysema,without emphysema,sentence,0.0,0.0,0.0,1.0
+ABSENT,emphysema,without emphysema,sentence_regex,0.0,0.0,0.0,0.0
+ABSENT,emphysema,without emphysema,meaning,0.0,0.0,0.0,0.0
+ABSENT,emphysema,emphysema not seen,report,0.0,0.0,0.0,1.0
+ABSENT,emphysema,emphysema not seen,sentence,0.0,0.0,0.0,1.0
+ABSENT,emphysema,emphysema not seen,sentence_regex,0.0,0.0,0.0,1.0
+ABSENT,emphysema,emphysema not seen,meaning,0.0,0.0,0.0,0.0
+PRESENT,granuloma,granuloma,report,1.0,1.0,1.0,
+PRESENT,granuloma,granuloma,sentence,1.0,1.0,1.0,
+PRESENT,granuloma,granuloma,sentence_regex,1.0,1.0,1.0,
+PRESENT,granuloma,granuloma,meaning,1.0,1.0,1.0,
+PRESENT,granuloma,cases with granuloma,report,1.0,1.0,1.0,
+PRESENT,granuloma,cases with granuloma,sentence,1.0,1.0,1.0,
+PRESENT,granuloma,cases with granuloma,sentence_regex,1.0,1.0,1.0,
+PRESENT,granuloma,cases with granuloma,meaning,1.0,1.0,1.0,
+ABSENT,granuloma,no granuloma,report,0.0,0.0,0.0,1.0
+ABSENT,granuloma,no granuloma,sentence,0.0,0.0,0.0,1.0
+ABSENT,granuloma,no granuloma,sentence_regex,0.0,0.0,0.0,0.2
+ABSENT,granuloma,no granuloma,meaning,0.0,0.0,0.0,0.0
+ABSENT,granuloma,without granuloma,report,0.0,0.0,0.0,1.0
+ABSENT,granuloma,without granuloma,sentence,0.0,0.0,0.0,1.0
+ABSENT,granuloma,without granuloma,sentence_regex,0.0,0.0,0.0,0.3
+ABSENT,granuloma,without granuloma,meaning,0.0,0.0,0.0,0.0
+ABSENT,granuloma,granuloma not seen,report,0.0,0.0,0.0,1.0
+ABSENT,granuloma,granuloma not seen,sentence,0.0,0.0,0.0,1.0
+ABSENT,granuloma,granuloma not seen,sentence_regex,0.0,0.0,0.0,1.0
+ABSENT,granuloma,granuloma not seen,meaning,0.0,0.0,0.0,0.0
+PRESENT,nodule,nodule,report,1.0,0.7,1.0,
+PRESENT,nodule,nodule,sentence,0.8,0.5,1.0,
+PRESENT,nodule,nodule,sentence_regex,0.8,0.6,1.0,
+PRESENT,nodule,nodule,meaning,0.8,0.9,1.0,
+PRESENT,nodule,cases with nodule,report,1.0,0.9,1.0,
+PRESENT,nodule,cases with nodule,sentence,0.6,0.5,0.5,
+PRESENT,nodule,cases with nodule,sentence_regex,0.8,0.7,0.5,
+PRESENT,nodule,cases with nodule,meaning,0.8,0.9,0.5,
+ABSENT,nodule,no nodule,report,0.0,0.1,0.1111111111111111,0.7
+ABSENT,nodule,no nodule,sentence,0.8,0.8,1.0,0.2
+ABSENT,nodule,no nodule,sentence_regex,0.8,0.9,1.0,0.1
+ABSENT,nodule,no nodule,meaning,1.0,1.0,1.0,0.0
+ABSENT,nodule,without nodule,report,0.0,0.2,0.14285714285714285,0.8
+ABSENT,nodule,without nodule,sentence,0.8,0.8,1.0,0.2
+ABSENT,nodule,without nodule,sentence_regex,0.8,0.9,1.0,0.1
+ABSENT,nodule,without nodule,meaning,1.0,1.0,1.0,0.0
+ABSENT,nodule,nodule not seen,report,0.2,0.2,0.25,0.7
+ABSENT,nodule,nodule not seen,sentence,0.4,0.6,0.5,0.4
+ABSENT,nodule,nodule not seen,sentence_regex,0.4,0.3,0.5,0.7
+ABSENT,nodule,nodule not seen,meaning,1.0,1.0,1.0,0.0
+PRESENT,scoliosis,scoliosis,report,0.8,0.6,1.0,
+PRESENT,scoliosis,scoliosis,sentence,0.8,0.9,1.0,
+PRESENT,scoliosis,scoliosis,sentence_regex,0.8,0.9,1.0,
+PRESENT,scoliosis,scoliosis,meaning,0.8,0.9,1.0,
+PRESENT,scoliosis,cases with scoliosis,report,0.8,0.6,1.0,
+PRESENT,scoliosis,cases with scoliosis,sentence,0.8,0.9,1.0,
+PRESENT,scoliosis,cases with scoliosis,sentence_regex,0.8,0.9,1.0,
+PRESENT,scoliosis,cases with scoliosis,meaning,0.8,0.9,1.0,
+ABSENT,scoliosis,no scoliosis,report,0.2,0.1,0.3333333333333333,0.6
+ABSENT,scoliosis,no scoliosis,sentence,0.2,0.1,0.3333333333333333,0.9
+ABSENT,scoliosis,no scoliosis,sentence_regex,0.0,0.0,0.0,0.1
+ABSENT,scoliosis,no scoliosis,meaning,0.0,0.0,0.0,0.0
+ABSENT,scoliosis,without scoliosis,report,0.2,0.1,0.5,0.6
+ABSENT,scoliosis,without scoliosis,sentence,0.2,0.1,0.3333333333333333,0.9
+ABSENT,scoliosis,without scoliosis,sentence_regex,0.0,0.0,0.0,0.4
+ABSENT,scoliosis,without scoliosis,meaning,0.0,0.0,0.0,0.0
+ABSENT,scoliosis,scoliosis not seen,report,0.2,0.1,0.3333333333333333,0.5
+ABSENT,scoliosis,scoliosis not seen,sentence,0.2,0.1,0.5,0.9
+ABSENT,scoliosis,scoliosis not seen,sentence_regex,0.2,0.1,0.5,0.9
+ABSENT,scoliosis,scoliosis not seen,meaning,0.0,0.0,0.0,0.0
+PRESENT,fracture,fracture,report,0.6,0.6,0.5,
+PRESENT,fracture,fracture,sentence,0.6,0.5,0.3333333333333333,
+PRESENT,fracture,fracture,sentence_regex,0.8,0.5,1.0,
+PRESENT,fracture,fracture,meaning,0.8,0.5,1.0,
+PRESENT,fracture,cases with fracture,report,0.6,0.7,0.5,
+PRESENT,fracture,cases with fracture,sentence,0.2,0.4,0.3333333333333333,
+PRESENT,fracture,cases with fracture,sentence_regex,0.6,0.6,1.0,
+PRESENT,fracture,cases with fracture,meaning,0.6,0.5,1.0,
+ABSENT,fracture,no fracture,report,0.6,0.4,1.0,0.6
+ABSENT,fracture,no fracture,sentence,1.0,1.0,1.0,0.0
+ABSENT,fracture,no fracture,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,fracture,no fracture,meaning,1.0,1.0,1.0,0.0
+ABSENT,fracture,without fracture,report,0.6,0.4,0.5,0.6
+ABSENT,fracture,without fracture,sentence,1.0,1.0,1.0,0.0
+ABSENT,fracture,without fracture,sentence_regex,1.0,1.0,1.0,0.0
+ABSENT,fracture,without fracture,meaning,1.0,1.0,1.0,0.0
+ABSENT,fracture,fracture not seen,report,0.4,0.4,1.0,0.6
+ABSENT,fracture,fracture not seen,sentence,0.8,0.8,1.0,0.2
+ABSENT,fracture,fracture not seen,sentence_regex,0.6,0.4,0.5,0.5
+ABSENT,fracture,fracture not seen,meaning,1.0,1.0,1.0,0.0
+PRESENT,hernia,hernia,report,0.4,0.7,0.5,
+PRESENT,hernia,hernia,sentence,1.0,0.9,1.0,
+PRESENT,hernia,hernia,sentence_regex,1.0,0.9,1.0,
+PRESENT,hernia,hernia,meaning,1.0,1.0,1.0,
+PRESENT,hernia,cases with hernia,report,0.2,0.5,0.3333333333333333,
+PRESENT,hernia,cases with hernia,sentence,1.0,1.0,1.0,
+PRESENT,hernia,cases with hernia,sentence_regex,1.0,1.0,1.0,
+PRESENT,hernia,cases with hernia,meaning,1.0,1.0,1.0,
+ABSENT,hernia,no hernia,report,0.4,0.3,1.0,0.7
+ABSENT,hernia,no hernia,sentence,0.0,0.1,0.1111111111111111,0.9
+ABSENT,hernia,no hernia,sentence_regex,0.2,0.1,1.0,0.0
+ABSENT,hernia,no hernia,meaning,0.0,0.0,0.0,0.0
+ABSENT,hernia,without hernia,report,0.4,0.3,0.5,0.6
+ABSENT,hernia,without hernia,sentence,0.0,0.0,0.0,1.0
+ABSENT,hernia,without hernia,sentence_regex,0.2,0.1,1.0,0.0
+ABSENT,hernia,without hernia,meaning,0.0,0.0,0.0,0.0
+ABSENT,hernia,hernia not seen,report,0.2,0.2,1.0,0.7
+ABSENT,hernia,hernia not seen,sentence,0.2,0.1,0.2,0.9
+ABSENT,hernia,hernia not seen,sentence_regex,0.2,0.1,0.2,0.9
+ABSENT,hernia,hernia not seen,meaning,0.0,0.0,0.0,0.0

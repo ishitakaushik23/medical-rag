@@ -7,12 +7,13 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass
 
-from src.lexicon import EXACT2CONCEPT, LATERALITY, LOCATION, SEVERITY
+from src.lexicon import BLOCKED_PREFIX, EXACT2CONCEPT, LATERALITY, LOCATION, SEVERITY
 
-TOKEN_RE = re.compile(r"[a-z0-9]+(?:['-][a-z0-9]+)*|[;:.,()/]")
+TOKEN_RE = re.compile(r"\d+\.\d+[a-z]*|[a-z0-9]+(?:['-][a-z0-9]+)*|[;:.,()/]")   # keeps 3.4 / 3.4cm whole
 PUNCT = {",", ";", ":", ".", "(", ")", "/"}
 HARD = {";", ":", "."}
 COORD = {"and", "or", "nor"}
+COPULA = {"is", "are", "was", "were", "remains", "appears"}
 CLAUSE_END = {"present", "seen", "noted", "identified", "visualized", "demonstrated",
               "evident", "unchanged", "stable", "enlarged", "normal", "clear"}
 ATTR_CHANGE = {"stable", "unchanged", "new", "increased", "decreased", "improved",
@@ -26,7 +27,10 @@ NEG_BWD = ["not seen", "not identified", "not visualized", "not demonstrated", "
            "not evident", "not appreciated", "is absent", "are absent", "absent", "ruled out"]
 UNC_FWD = ["possible", "possibly", "probable", "probably", "likely", "suspicious for",
            "suggestive of", "concerning for", "may represent", "could represent", "may reflect",
-           "could reflect", "question of", "questionable", "cannot exclude", "cannot rule out"]
+           "could reflect", "question of", "questionable", "cannot exclude", "cannot rule out",
+           "suspected", "suggests", "suggesting", "favoring", "favors", "may be", "might be",
+           "could be", "differential diagnosis includes", "rule out", "to rule out", "rule-out",
+           "evaluate for", "assess for"]
 UNC_BWD = ["cannot be excluded", "cannot be ruled out", "not excluded", "is not excluded",
            "is possible", "is questionable"]
 UNC_BI = ["versus", "vs"]
@@ -68,7 +72,7 @@ RULES = (
     _rules(NEG_FWD, "NEG", "fwd", 12) + _rules(NEG_BWD, "NEG", "bwd", 8)
     + _rules(UNC_FWD, "UNC", "fwd", 8) + _rules(UNC_BWD, "UNC", "bwd", 8)
     + _rules(UNC_BI, "UNC", "bi", 5)
-    + _rules(RES_FWD, "RES", "fwd", 6) + _rules(RES_BWD, "RES", "bwd", 6)
+    + _rules(RES_FWD, "RES", "fwd", 10) + _rules(RES_BWD, "RES", "bwd", 6)
     + _rules(STOPS, "STOP", "none")
     + [Rule(p, "PSEUDO", "fwd", 8, "stable") for p in _stable_phrases()]
     + [Rule(p, "PSEUDO", "bwd", 6, "persistent") for p in PERSIST]
@@ -92,12 +96,41 @@ for _v in ALIAS_BY_FIRST.values():
     _v.sort(key=lambda x: -len(x[0]))
 
 
+def _new_clause(W, j):
+    """A comma opens a new clause when the next phrase has its own verb and no coordinator:
+    'no pneumothorax, edema is mild' (new clause) vs 'no pneumothorax, effusion or mass is seen'."""
+    k = j + 1
+    if k < len(W) and W[k] in COORD:
+        return False
+    while k < len(W) and W[k] not in PUNCT:
+        if W[k] in COPULA:
+            return True
+        if W[k] in COORD:
+            return False
+        k += 1
+    return False
+
+
+def _in_disjunction(W, mentions, mi):
+    """'X or Y' (no comma before 'or') is a differential, not two confirmed findings."""
+    ms, me, _ = mentions[mi]
+    if me < len(W) and W[me] == "or":
+        return True
+    j, steps = ms - 1, 0
+    while j >= 0 and steps < 3 and W[j] not in PUNCT:
+        if W[j] == "or":
+            return not (j > 0 and W[j - 1] == ",")
+        j, steps = j - 1, steps + 1
+    return False
+
+
 def find_mentions(W):
     out, i = [], 0
     while i < len(W):
         hit = None
         for phrase, concept in ALIAS_BY_FIRST.get(W[i], ()):
-            if tuple(W[i:i + len(phrase)]) == phrase:
+            if (tuple(W[i:i + len(phrase)]) == phrase
+                    and not (i > 0 and W[i - 1] in BLOCKED_PREFIX.get(concept, ()))):
                 hit = (i, i + len(phrase), concept)
                 break
         if hit:
@@ -178,6 +211,8 @@ def analyze(sentence):
             t = W[j]
             if t in HARD or j in stop_starts or any(j in o for o in others):
                 break
+            if t == "," and _new_clause(W, j):
+                break
             if t not in PUNCT:
                 words += 1
                 if words > rule.scope:
@@ -228,6 +263,8 @@ def analyze(sentence):
         label = "PRESENT"
         if cands[mi]:
             label = min(cands[mi], key=lambda x: (x[0], PRIORITY.index(x[1])))[1]
+        elif _in_disjunction(W, mentions, mi):
+            label = "UNCERTAIN"
         out.append({"concept": concept, "surface": " ".join(W[ms:me]), "assertion": label,
                     **_attributes(W, mentions, mi, changes.get(mi, ""))})
     return out

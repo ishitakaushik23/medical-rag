@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assertion-Aware Chest X-ray RAG</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #0b1016; --panel: #111923; --panel2: #16212d; --line: #22303f; --text: #dbe5ee;
+    --muted: #8496a8; --accent: #4fb3d9;
+    --present: #3fb27f; --negated: #e0605e; --uncertain: #e0a43c; --unchanged: #5b9cf0; --resolved: #a78bfa;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 28px; border-bottom: 1px solid var(--line); background: #0d141c; position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 16px; font-weight: 600; margin: 0; letter-spacing: .2px; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  .grow { flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--muted); font-family: var(--mono); background: var(--panel); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .dot.ok { background: var(--present); box-shadow: 0 0 0 3px rgba(63,178,127,.18); }
+  .dot.down { background: var(--negated); }
+  main { max-width: 1280px; margin: 0 auto; padding: 22px 28px 60px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .tab { background: none; border: 0; color: var(--muted); padding: 10px 16px; font: inherit; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; }
+  .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  textarea, input[type=text], select { width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; }
+  textarea { min-height: 110px; resize: vertical; font-family: var(--mono); font-size: 13px; }
+  textarea:focus, input:focus, select:focus { outline: 1px solid var(--accent); }
+  button.btn { background: var(--accent); color: #04141c; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.btn:disabled { opacity: .5; cursor: default; }
+  button.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  button.ghost:hover { border-color: var(--accent); }
+  .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.mono { font-family: var(--mono); font-size: 13px; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid; white-space: nowrap; }
+  .b-Present { color: var(--present); border-color: rgba(63,178,127,.45); background: rgba(63,178,127,.1); }
+  .b-Negated { color: var(--negated); border-color: rgba(224,96,94,.45); background: rgba(224,96,94,.1); }
+  .b-Uncertain { color: var(--uncertain); border-color: rgba(224,164,60,.45); background: rgba(224,164,60,.1); }
+  .b-Unchanged { color: var(--unchanged); border-color: rgba(91,156,240,.45); background: rgba(91,156,240,.1); }
+  .b-Resolved { color: var(--resolved); border-color: rgba(167,139,250,.45); background: rgba(167,139,250,.1); }
+  .b-muted { color: var(--muted); border-color: var(--line); }
+  mark { background: rgba(79,179,217,.2); color: var(--text); border-radius: 3px; padding: 0 2px; }
+  .muted { color: var(--muted); }
+  .err { color: var(--negated); margin-top: 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .col h3 { margin: 0 0 4px; font-size: 14px; }
+  .col .meta { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .score { font-family: var(--mono); font-size: 22px; font-weight: 600; }
+  .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 10px; display: grid; grid-template-columns: 74px 1fr; gap: 12px; border-left: 3px solid var(--line); }
+  .card.contradicts { border-left-color: var(--negated); }
+  .card.consistent { border-left-color: var(--present); }
+  .card img, .thumb { width: 74px; height: 74px; object-fit: cover; border-radius: 6px; background: #000; }
+  .thumb { display: grid; place-items: center; color: var(--muted); font-size: 11px; }
+  .card .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .ev { margin: 6px 0 0; font-size: 13px; }
+  .ev div { margin-top: 3px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .understood { margin-top: 14px; padding: 10px 12px; background: var(--panel2); border-radius: 8px; border: 1px dashed var(--line); }
+  .imgq { display: grid; grid-template-columns: 1fr 1fr 110px; gap: 12px; align-items: end; margin-top: 14px; }
+  .imgq img { width: 110px; height: 110px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 18px; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) { .grid2, .imgq { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Assertion-Aware Chest X-ray RAG</h1>
+    <div class="sub">Open-i reports · concept normalisation · negation / uncertainty / temporal status</div>
+  </div>
+  <div class="grow"></div>
+  <span class="pill" id="statusPill"><span class="dot" id="dot"></span><span id="statusText">connecting…</span></span>
+  <span class="pill" title="Last response: request id and server latency"><span id="lastReq">req —</span></span>
+</header>
+
+<main>
+  <nav class="tabs">
+    <button class="tab active" data-tab="analyze">Clinical report analyzer</button>
+    <button class="tab" data-tab="search">Naive RAG vs assertion-aware search</button>
+  </nav>
+
+  <section id="tab-analyze">
+    <div class="panel">
+      <p class="label">Report text</p>
+      <textarea id="reportText" placeholder="Paste a radiology or clinical report…"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost" data-preset="0">Negation &amp; rule-out trap</button>
+        <button class="ghost" data-preset="1">Temporal "no change" tracking</button>
+        <button class="ghost" data-preset="2">Acute pneumonia</button>
+        <div class="grow"></div>
+        <button class="btn" id="analyzeBtn">Extract findings</button>
+      </div>
+      <div id="analyzeErr" class="err"></div>
+      <div id="findings"></div>
+    </div>
+  </section>
+
+  <section id="tab-search" hidden>
+    <div class="panel">
+      <p class="label">Query</p>
+      <input type="text" id="query" placeholder="e.g. no pleural effusion" value="no pleural effusion">
+      <div class="chips" id="queryChips"></div>
+      <div class="imgq">
+        <div>
+          <p class="label">Optional: X-ray from the dataset</p>
+          <select id="caseSelect"><option value="">(none)</option></select>
+        </div>
+        <div>
+          <p class="label">Optional: upload an X-ray (PNG/JPG)</p>
+          <input type="file" id="upload" accept="image/png,image/jpeg">
+        </div>
+        <div id="imgPreview"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <span class="muted" id="imgNote"></span>
+        <div class="grow"></div>
+        <label class="muted">Results <select id="k" style="width:auto"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>
+        <button class="ghost" id="clearImg">Clear image</button>
+        <button class="btn" id="searchBtn">Compare</button>
+      </div>
+      <div id="searchErr" class="err"></div>
+      <div id="understood"></div>
+      <div class="grid2" id="compare"></div>
+    </div>
+  </section>
+</main>
+<footer>Research demo on the public Open-i dataset (CC BY-NC-ND 4.0). Retrieval and structuring of report text only — not a diagnosis, not for clinical use.</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const API = params.get("api") || (location.protocol.startsWith("http") ? "" : "http://127.0.0.1:3000");
+const PRESETS = [
+  "68M presenting during severe winter smog exacerbation with dyspnea. No pleural effusion or pneumothorax. Rule out acute pulmonary embolism. Mild bibasilar atelectasis.",
+  "Follow-up chest CT during cold-wave respiratory flare: Right lower lobe 6mm pulmonary nodule unchanged compared to prior exam; mild bilateral bronchial wall thickening; no pericardial effusion.",
+  "72F with fever and hypoxia. Left lower lobe consolidation measuring 3.4 cm, concerning for community-acquired pneumonia. Small left-sided pleural effusion. No right-sided infiltrate."
+];
+const QUERIES = ["no pleural effusion", "pleural effusion", "no pneumothorax", "possible pneumonia", "cardiomegaly", "no focal consolidation"];
+const ENGINE_STATUS = { PRESENT: "Present", ABSENT: "Negated", UNCERTAIN: "Uncertain", RESOLVED: "Resolved" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const badge = (status, text) => `<span class="badge b-${esc(status)}">${esc(text ?? status)}</span>`;
+
+async function api(path, body) {
+  const t0 = performance.now();
+  const res = await fetch(API + path, body === undefined ? {} :
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const rid = res.headers.get("X-Request-Id"), ms = res.headers.get("X-Latency-Ms");
+  if (rid) $("lastReq").textContent = `req ${rid.slice(0, 8)} · ${ms ?? "?"} ms server · ${Math.round(performance.now() - t0)} ms total`;
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const detail = data.detail ? data.detail.map(d => `${(d.loc || []).slice(1).join(".")}: ${d.msg}`).join("; ") : (data.message || "");
+    throw new Error(`HTTP ${res.status}${detail ? " – " + detail : ""}`);
+  }
+  return data;
+}
+
+async function poll() {
+  try {
+    await api("/health");
+    $("dot").className = "dot ok"; $("statusText").textContent = "API healthy";
+  } catch (e) {
+    $("dot").className = "dot down"; $("statusText").textContent = "API unreachable";
+  }
+}
+
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === b));
+  $("tab-analyze").hidden = b.dataset.tab !== "analyze";
+  $("tab-search").hidden = b.dataset.tab !== "search";
+});
+
+// ---- analyzer ----
+document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => { $("reportText").value = PRESETS[+b.dataset.preset]; analyze(); });
+$("analyzeBtn").onclick = analyze;
+
+function highlight(span, surface) {
+  const safe = esc(span);
+  if (!surface) return safe;
+  const pat = surface.split(" ").map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s-]+");
+  return safe.replace(new RegExp(`\\b(${pat})\\b`, "i"), "<mark>$1</mark>");
+}
+
+async function analyze() {
+  $("analyzeErr").textContent = ""; $("analyzeBtn").disabled = true;
+  try {
+    const { findings } = await api("/analyze", { text: $("reportText").value });
+    if (!findings.length) { $("findings").innerHTML = `<p class="muted" style="margin-top:16px">No known findings recognised in this text.</p>`; return; }
+    $("findings").innerHTML = `<table><thead><tr><th>Finding</th><th>Status</th><th>Size</th><th>Side</th><th>Evidence span</th></tr></thead><tbody>` +
+      findings.map(f => `<tr>
+        <td><strong>${esc(f.finding)}</strong>${f.surface !== f.finding ? `<div class="muted">"${esc(f.surface)}"</div>` : ""}</td>
+        <td>${badge(f.status)}</td>
+        <td class="mono">${f.size ? esc(f.size) : f.severity ? `<span class="muted">${esc(f.severity)}</span>` : "—"}</td>
+        <td>${esc(f.side || "—")}</td>
+        <td>${highlight(f.evidence_span, f.surface)}</td></tr>`).join("") + `</tbody></table>`;
+  } catch (e) { $("analyzeErr").textContent = e.message; }
+  finally { $("analyzeBtn").disabled = false; }
+}
+
+// ---- search ----
+$("queryChips").innerHTML = QUERIES.map(q => `<button class="ghost" data-q="${esc(q)}">${esc(q)}</button>`).join("");
+$("queryChips").onclick = e => { if (e.target.dataset.q) { $("query").value = e.target.dataset.q; search(); } };
+$("searchBtn").onclick = search;
+$("query").onkeydown = e => { if (e.key === "Enter") search(); };
+let uploadB64 = null;
+
+async function loadCases() {
+  try {
+    const d = await api("/cases?limit=60");
+    if (!d.image_search) { $("imgNote").textContent = "Image search not built (python -m src.image_index)."; $("caseSelect").disabled = $("upload").disabled = true; return; }
+    $("imgNote").textContent = `Image embeddings: ${d.image_backend}`;
+    $("caseSelect").innerHTML += d.cases.map(c => `<option value="${esc(c.case_id)}">${esc(c.case_id)} – ${esc(c.impression.slice(0, 60))}</option>`).join("");
+  } catch (e) { $("imgNote").textContent = "Could not load cases."; }
+}
+$("caseSelect").onchange = () => {
+  uploadB64 = null; $("upload").value = "";
+  $("imgPreview").innerHTML = $("caseSelect").value ? `<img src="${API}/cases/${encodeURIComponent($("caseSelect").value)}/image" alt="query X-ray">` : "";
+};
+$("upload").onchange = () => {
+  const f = $("upload").files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { uploadB64 = r.result; $("caseSelect").value = ""; $("imgPreview").innerHTML = `<img src="${uploadB64}" alt="uploaded X-ray">`; };
+  r.readAsDataURL(f);
+};
+$("clearImg").onclick = () => { uploadB64 = null; $("upload").value = ""; $("caseSelect").value = ""; $("imgPreview").innerHTML = ""; };
+
+const CONSIST = { contradicts: ["Negated", "Contradicts query"], consistent: ["Present", "Matches query"], not_mentioned: ["muted", "Not mentioned"] };
+
+function card(r, i) {
+  const c = r.query_consistency, cl = c ? CONSIST[c] : null;
+  const ev = (r.evidence || []).map(e => `<div>${(e.mentions || []).map(([concept, st]) => badge(ENGINE_STATUS[st] || st, `${concept}: ${ENGINE_STATUS[st] || st}`)).join(" ")} <span class="muted">${esc(e.sent)}</span></div>`).join("");
+  return `<div class="card ${esc(c || "")}">
+    ${r.has_image ? `<img loading="lazy" src="${API}/cases/${encodeURIComponent(r.case_id)}/image" alt="">` : `<div class="thumb">no image</div>`}
+    <div><div class="top"><strong>#${i + 1} · case ${esc(r.case_id)}</strong>${cl ? badge(cl[0], cl[1]) : ""}</div>
+    <div class="muted" style="font-size:12px">score ${r.score.toFixed(3)} · ${esc(r.match)}</div>
+    <div class="ev">${ev || `<div class="muted">${esc(r.impression)}</div>`}</div></div></div>`;
+}
+
+function column(title, meta, rows, bad) {
+  return `<div class="col"><h3>${esc(title)}</h3><div class="meta">${esc(meta)}</div>
+    ${bad !== null ? `<div style="margin-bottom:10px"><span class="score" style="color:${bad ? "var(--negated)" : "var(--present)"}">${bad}/${rows.length}</span> <span class="muted">results contradict the query</span></div>` : ""}
+    ${rows.length ? rows.map(card).join("") : `<p class="muted">No cases satisfy the query.</p>`}</div>`;
+}
+
+async function search() {
+  $("searchErr").textContent = ""; $("searchBtn").disabled = true;
+  const body = { query: $("query").value, k: +$("k").value, compare: true };
+  if (uploadB64) body.image_base64 = uploadB64; else if ($("caseSelect").value) body.image_case_id = $("caseSelect").value;
+  try {
+    const d = await api("/search", body);
+    $("understood").innerHTML = d.understood.length
+      ? `<div class="understood">Understood: ${d.understood.map(u => `<strong>${esc(u.concept)}</strong> must be ${badge(ENGINE_STATUS[u.status] || u.status)}`).join(" and ")}</div>`
+      : (body.query.trim() ? `<div class="understood muted">No known finding recognised in the query — ranking by similarity only.</div>` : "");
+    const img = d.mode !== "text", hasC = d.understood.length > 0;
+    $("compare").innerHTML =
+      column(img ? "Naive: image similarity only" : "Naive vector RAG",
+             img ? "Nearest X-rays, report status ignored" : "Sentence embeddings, no assertion logic",
+             d.naive || [], hasC ? d.summary.naive_contradictions : null) +
+      column("Assertion-aware", img ? "Nearest X-rays whose report satisfies the query status" : "Concept + status filter, then semantic ranking",
+             d.results, hasC ? d.summary.aware_contradictions : null);
+  } catch (e) { $("searchErr").textContent = e.message; $("compare").innerHTML = ""; }
+  finally { $("searchBtn").disabled = false; }
+}
+
+$("reportText").value = PRESETS[0];
+poll(); setInterval(poll, 5000); loadCases();
+</script>
+</body>
+</html>

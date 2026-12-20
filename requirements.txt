@@ -4,8 +4,9 @@ pillow
 sentence-transformers
 faiss-cpu
 scikit-learn
-anthropic
+boto3
 streamlit
 pytest
-ipykernel
-jupyter
+aws-lambda-powertools
+pydantic
+# optional, for the medical image model: pip install open_clip_torch

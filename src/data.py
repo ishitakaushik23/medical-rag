@@ -3,9 +3,9 @@ import re
 import pandas as pd
 
 from src.config import DATA_DIR
+from src.text import XXXX, clean  # noqa: F401 (re-exported)
 
 TEXT_COLS = ["indication", "comparison", "findings", "impression", "problems", "mesh"]
-XXXX = re.compile(r"\bx{2,}\b", re.I)
 SPLIT = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -17,13 +17,13 @@ def _as_str(x):
     return str(x)
 
 
-def clean(text):
-    """Remove de-identification placeholders (XXXX) and collapse whitespace."""
-    return re.sub(r"\s+", " ", XXXX.sub(" ", text)).strip()
-
-
 def load_cases(path=DATA_DIR / "cases.jsonl"):
-    df = pd.read_json(path, lines=True, dtype={"uid": str})
+    return prepare_cases(pd.read_json(path, lines=True, dtype={"uid": str}))
+
+
+def prepare_cases(df):
+    df = df.copy()
+    df["uid"] = df["uid"].astype(str)
     for col in TEXT_COLS:
         df[col] = df[col].map(_as_str) if col in df.columns else ""
     df["image_path"] = df["uid"].map(lambda u: str(DATA_DIR / "images" / f"{u}.jpg"))

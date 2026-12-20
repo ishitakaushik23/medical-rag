@@ -15,7 +15,7 @@ from src.lexicon import CONCEPTS
 
 GOLD = DATA_DIR / "gold_assertion.csv"
 LABELS = ["PRESENT", "ABSENT", "UNCERTAIN", "RESOLVED"]
-HINT = re.compile(r"\b(no|without|not|absent|resolved|cleared|change|possible|likely|versus|"
+HINT = re.compile(r"\b(?:no|without|not|absent|resolved|cleared|change|possible|likely|versus|"
                   r"cannot|stable|unchanged|may)\b")
 
 
@@ -42,6 +42,9 @@ def score():
     unknown = set(gold["label"]) - set(LABELS)
     if unknown:
         sys.exit(f"Unknown labels: {unknown}")
+    if "annotator" in gold and gold["annotator"].astype(str).str.contains("LLM", case=False).any():
+        print("WARNING: some labels were written by an LLM and are not human-verified.\n"
+              "Treat these scores as agreement with a silver set, not as accuracy against ground truth.")
     engine, legacy = [], []
     for r in gold.itertuples():
         text = clean(r.sentence)
@@ -54,6 +57,10 @@ def score():
         print(f"\n=== {name} ===")
         print(classification_report(gold["label"], pred, labels=LABELS, zero_division=0))
         print(confusion_matrix(gold["label"], pred, labels=LABELS))
+    hard = gold["sentence"].str.lower().str.contains(HINT).to_numpy()
+    ok = (gold["label"].to_numpy() == pd.Series(engine, index=gold.index).to_numpy())
+    print(f"\nEngine agreement by stratum: hard sentences {ok[hard].mean():.2f} (n={hard.sum()}), "
+          f"plain sentences {ok[~hard].mean():.2f} (n={(~hard).sum()})")
     REPORTS.mkdir(exist_ok=True)
     wrong = gold.assign(engine=engine)[gold["label"] != pd.Series(engine, index=gold.index)]
     wrong.to_csv(REPORTS / "assertion_errors.csv", index=False)

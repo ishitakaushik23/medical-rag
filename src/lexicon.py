@@ -12,7 +12,9 @@ CONCEPTS = {
                          "related": []},
     "pneumothorax": {"exact": ["pneumothorax", "pneumothoraces"], "related": []},
     "cardiomegaly": {"exact": ["cardiomegaly", "cardiac enlargement", "enlarged heart",
-                               "heart is enlarged"], "related": []},
+                               "heart is enlarged", "heart size is enlarged",
+                               "cardiac silhouette is enlarged", "enlarged cardiac silhouette"],
+                     "related": []},
     "atelectasis": {"exact": ["atelectasis", "atelectases", "atelectatic"],
                     "related": ["scarring", "volume loss"]},
     "pulmonary edema": {"exact": ["pulmonary edema", "edema", "pulmonary oedema"],
@@ -21,10 +23,15 @@ CONCEPTS = {
                   "related": ["hyperinflation", "hyperinflated", "hyperexpanded"]},
     "granuloma": {"exact": ["granuloma", "granulomas", "granulomata", "calcified granuloma",
                             "calcified granulomas"], "related": []},
-    "nodule": {"exact": ["nodule", "nodules", "nodular opacity"], "related": ["mass", "granuloma"]},
+    "nodule": {"exact": ["nodule", "nodules", "nodular opacity", "pulmonary nodule", "pulmonary nodules"], "related": ["mass", "granuloma"]},
     "scoliosis": {"exact": ["scoliosis"], "related": []},
     "fracture": {"exact": ["fracture", "fractures", "fractured"], "related": []},
     "hernia": {"exact": ["hernia", "hiatal hernia"], "related": []},
+    "pulmonary embolism": {"exact": ["pulmonary embolism", "pulmonary emboli", "pulmonary embolus"],
+                           "related": []},
+    "bronchial wall thickening": {"exact": ["bronchial wall thickening", "peribronchial thickening",
+                                            "peribronchial cuffing"], "related": []},
+    "pericardial effusion": {"exact": ["pericardial effusion", "pericardial effusions"], "related": []},
     "lymphadenopathy": {"exact": ["lymphadenopathy", "adenopathy", "hilar adenopathy",
                                   "mediastinal adenopathy"], "related": []},
 }
@@ -39,6 +46,11 @@ LABEL_KEYS = {
     "fracture": ["fracture"], "hernia": ["hernia"],
     "lymphadenopathy": ["lymphadenopathy", "adenopathy"],
 }
+
+# A word directly before an alias that makes it a different finding
+# ('pericardial effusion' is not a pleural effusion).
+BLOCKED_PREFIX = {"pleural effusion": {"pericardial", "joint", "knee", "hip", "shoulder",
+                                       "elbow", "ankle"}}
 
 # Word lists used for mining triage and attribute extraction
 NEG = {"no", "without", "negative for", "free of", "absence of", "absent", "not", "no evidence of"}

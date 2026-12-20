@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -31,14 +32,14 @@ def first_hit_rank(rel):
     return 0.0
 
 
-def evaluate(k=10):
-    R = Retriever()
+def evaluate(k=10, retriever=None, min_labeled=MIN_LABELED, out_dir=REPORTS):
+    R = retriever or Retriever()
     cases = R.cases
     usable = []
     for c in LABEL_KEYS:
         n = int(label_hit(cases, c).sum())
         print(f"{c:18s} cases labeled with it: {n}")
-        if MIN_LABELED <= n <= len(cases) - MIN_LABELED:
+        if min_labeled <= n <= len(cases) - min_labeled:
             usable.append(c)
     print("Evaluating concepts:", usable)
 
@@ -65,9 +66,13 @@ def evaluate(k=10):
     summary = (df.groupby(["qtype", "system"])[["p5", "p10", "mrr", "contradiction10"]]
                .mean().round(3))
     print(summary.to_string())
-    REPORTS.mkdir(exist_ok=True)
-    df.to_csv(REPORTS / "eval_queries.csv", index=False)
-    summary.to_csv(REPORTS / "eval_summary.csv")
+    print("PRESENT relevance = dataset `problems` label. ABSENT relevance is a PROXY (not labeled with "
+          "the finding but its report discusses it); contradiction10 is the primary ABSENT metric.")
+    out_dir = Path(out_dir)
+    out_dir.mkdir(exist_ok=True)
+    df.to_csv(out_dir / "eval_queries.csv", index=False)
+    summary.to_csv(out_dir / "eval_summary.csv")
+    return summary
 
 
 if __name__ == "__main__":

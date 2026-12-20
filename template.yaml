@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Assertion-aware chest X-ray report search API (Powertools for AWS Lambda). Not yet deployed.
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 3008
+  Api:
+    BinaryMediaTypes: ["image~1jpeg"]
+
+Resources:
+  SearchApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      Architectures: [arm64]
+      Environment:
+        Variables:
+          POWERTOOLS_SERVICE_NAME: medical-rag
+          POWERTOOLS_METRICS_NAMESPACE: MedicalRAG
+          POWERTOOLS_LOG_LEVEL: INFO
+      Events:
+        Health:
+          Type: Api
+          Properties: {Path: /health, Method: get}
+        Analyze:
+          Type: Api
+          Properties: {Path: /analyze, Method: post}
+        Search:
+          Type: Api
+          Properties: {Path: /search, Method: post}
+        Cases:
+          Type: Api
+          Properties: {Path: /cases, Method: get}
+        CaseImage:
+          Type: Api
+          Properties: {Path: "/cases/{case_id}/image", Method: get}
+        Preflight:
+          Type: Api
+          Properties: {Path: "/{proxy+}", Method: options}
+    Metadata:
+      Dockerfile: Dockerfile.lambda
+      DockerContext: .
+      DockerTag: v1
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"

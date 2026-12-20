@@ -1,0 +1,9 @@
+qtype,system,p5,p10,mrr,contradiction10
+ABSENT,meaning,0.629,0.6,0.714,0.0
+ABSENT,report,0.386,0.393,0.485,0.543
+ABSENT,sentence,0.538,0.529,0.615,0.471
+ABSENT,sentence_regex,0.471,0.445,0.599,0.305
+PRESENT,meaning,0.936,0.907,0.982,
+PRESENT,report,0.629,0.596,0.784,
+PRESENT,sentence,0.686,0.689,0.801,
+PRESENT,sentence_regex,0.879,0.829,0.958,

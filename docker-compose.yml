@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8501:8501"]       # localhost only; see DEPLOY.md before exposing it
+    env_file: .env
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./data/images:/app/data/images:ro
+      - ~/.aws:/root/.aws:ro
