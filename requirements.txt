@@ -10,3 +10,4 @@ pytest
 aws-lambda-powertools
 pydantic
 # optional, for the medical image model: pip install open_clip_torch
+# optional, for demo/record_demo.py: pip install playwright

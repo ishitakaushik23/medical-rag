@@ -65,6 +65,14 @@ python -m src.local_api            # http://127.0.0.1:3000  (serves frontend/ind
 (override with `?api=<url>`). CORS is enabled (`ALLOWED_ORIGIN`, default `*`). A Streamlit app (`streamlit run app.py`)
 offers the same retrieval with an optional Amazon Bedrock answer layer.
 
+### Recorded walkthrough
+`demo/record_demo.py` starts the API, runs the test suite, then drives the UI and API in a headless browser and
+records a ~2.5 minute walkthrough with title cards and captions (`demo/out/demo.webm`, plus `demo.mp4` if ffmpeg is
+installed). Every result shown is produced live by the running system.
+
+    pip install playwright && python -m playwright install chromium
+    python demo/record_demo.py
+
 ### Sample requests
 
 ```bash
@@ -114,15 +122,36 @@ Reproduce with `python -m src.evaluate`, `python -m src.evaluate_images`, `pytho
 
 Contradiction@10: share of top-10 results labeled *with* a finding the query asked to be absent. Absence-query
 precision uses a proxy relevance (not labeled with the finding, but the report discusses it).
-These figures predate the three findings added to the lexicon (pulmonary embolism, bronchial wall thickening,
-pericardial effusion); regenerate after rebuilding the index.
 
 ### Assertion engine (147 labeled sentences, silver labels written by an LLM)
-Agreement 0.98 (macro-F1 0.97) vs 0.85 (macro-F1 0.45) for a negation regex that cannot express uncertainty or
-resolution. These labels are not human-verified, so this is agreement, not validated accuracy.
+| Status | Precision | Recall | F1 | Support |
+|---|---|---|---|---|
+| PRESENT | 0.96 | 0.98 | 0.97 | 47 |
+| ABSENT | 1.00 | 1.00 | 1.00 | 81 |
+| UNCERTAIN | 0.94 | 0.89 | 0.91 | 18 |
+| RESOLVED | 1.00 | 1.00 | 1.00 | 1 |
 
-### X-ray retrieval
-Leave-one-out label overlap vs a random-ranking baseline: see `reports/image_eval_clip.csv`.
+Agreement 0.98 (macro-F1 0.97) vs 0.85 (macro-F1 0.45) for a negation regex that cannot express uncertainty or
+resolution (it labels all 18 uncertain sentences as present). Agreement is 1.00 on sentences with negation or
+hedge cues (n = 104) and 0.93 on plain sentences (n = 43). These labels are not human-verified, so this is
+agreement, not validated accuracy; RESOLVED has a single example.
+
+### X-ray retrieval (leave-one-out, 1,393 cases with an image and usable labels, k = 10)
+| Metric | CLIP image search | Random baseline |
+|---|---|---|
+| Label overlap P@10 (abnormal queries, n = 861) | 0.122 | 0.119 |
+| Normal/abnormal agreement @10 (n = 1,393) | 0.543 | 0.528 |
+| P@10, cardiomegaly (n = 106) | 0.095 | 0.075 |
+| P@10, calcified granuloma (n = 105) | 0.099 | 0.075 |
+| P@10, thoracic vertebrae (n = 88) | 0.089 | 0.062 |
+| P@10, opacity (n = 160) | 0.099 | 0.114 |
+| P@10, pulmonary atelectasis (n = 125) | 0.092 | 0.089 |
+
+A general-purpose CLIP model is close to chance at finding X-rays with the same findings (0.122 vs 0.119), with
+small gains for cardiomegaly, calcified granuloma and spine labels and none for opacity. The useful part of
+X-ray search is therefore the report-status filter, which guarantees every returned case's report states the
+requested finding status; visual ranking needs a medical image encoder (e.g. BiomedCLIP, supported via
+`python -m src.image_index biomedclip`).
 
 ## Deployment
 
@@ -134,7 +163,7 @@ answer layer. See `DEPLOY.md`.
 ## Limitations
 
 Lexicon of 18 findings; rule-based assertion detection; implicit negation ("lungs are clear") is not expanded;
-X-ray similarity uses a general-purpose CLIP model; silver labels need human verification; evaluation uses a
+X-ray similarity uses a general-purpose CLIP model and is near chance on label overlap; silver labels need human verification; evaluation uses a
 1,433-case subset.
 
 ## Data and licence

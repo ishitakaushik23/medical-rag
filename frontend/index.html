@@ -156,7 +156,7 @@ async function api(path, body) {
   if (rid) $("lastReq").textContent = `req ${rid.slice(0, 8)} · ${ms ?? "?"} ms server · ${Math.round(performance.now() - t0)} ms total`;
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const detail = data.detail ? data.detail.map(d => `${(d.loc || []).slice(1).join(".")}: ${d.msg}`).join("; ") : (data.message || "");
+    const detail = data.detail ? data.detail.map(d => `${(d.loc || []).slice(1).join(".") || "body"}: ${d.msg || d.type}`).join("; ") : (data.message || "");
     throw new Error(`HTTP ${res.status}${detail ? " – " + detail : ""}`);
   }
   return data;

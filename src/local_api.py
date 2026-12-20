@@ -3,6 +3,7 @@ Also serves the demo UI (frontend/index.html) at http://127.0.0.1:3000/
   python -m src.local_api"""
 import base64
 import json
+import os
 import uuid
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -88,5 +89,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("API + demo UI on http://127.0.0.1:3000  (Ctrl+C to stop)")
-    ThreadingHTTPServer(("127.0.0.1", 3000), Handler).serve_forever()
+    import warnings
+    warnings.filterwarnings("ignore", message="No application metrics")   # /health emits none
+    port = int(os.environ.get("PORT", 3000))
+    print(f"API + demo UI on http://127.0.0.1:{port}  (Ctrl+C to stop)", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
