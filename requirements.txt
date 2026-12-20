@@ -1,7 +1,11 @@
 pandas
+numpy
 pillow
 sentence-transformers
 faiss-cpu
-medspacy
+scikit-learn
 anthropic
 streamlit
+pytest
+ipykernel
+jupyter
