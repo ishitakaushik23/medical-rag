@@ -1,5 +1,8 @@
 # Assertion-Aware Multimodal Medical RAG (Open-i chest X-rays)
 
+
+#Demo video:https://www.youtube.com/watch?v=tW5hBDDYULY
+
 Retrieval and report structuring for chest X-ray reports that respects **clinical assertion status**:
 whether a finding is present, negated, uncertain, unchanged or resolved. Standard embedding search treats
 "no pleural effusion" and "pleural effusion" as near-identical; this system does not.
@@ -174,4 +177,3 @@ Built with help from an AI assistant (Claude).
 
 Used Claude for UI scaffolding, test generation, and documentation
 
-#Demo video:https://www.youtube.com/watch?v=tW5hBDDYULY
